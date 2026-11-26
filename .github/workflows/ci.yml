@@ -30,20 +30,47 @@ jobs:
   hil-boot:
     runs-on: [self-hosted, linux, hil]
     if: github.event_name == 'push'
-    defaults:
-      run:
-        working-directory: hil
     steps:
-      - uses: actions/checkout@v5
+      - name: Check out test code
+        uses: actions/checkout@v5
+      
+      - name: Check out firmware
+        uses: actions/checkout@v5
+        with:
+          repository: robertoteixeira/connected-vehicle-lab
+          path: firmware-src
+
+      - name: Write device secrets file
+        env:
+          DEVICE_KEY: ${{ secrets.AZURE_IOT_DEVICE_KEY}}
+        run: |
+          cat > firmware-src/firmware/include/AzureIoTSecrets.h.local <<EOF
+          #pragma once
+          namespace AzureIoTSecrets {
+          constexpr char DEVICE_KEY[] = "${DEVICE_KEY}";
+          }
+          EOF
+      
+      - name: Build and flash firmware
+        run: ~/.platformio/penv/bin/pio run -d firmware-src/firmware -t upload --upload-port /dev/esp32
+
       - name: Set up python environment
+        working-directory: hil
         run: | 
           python3 -m venv .venv
           .venv/bin/pip install -q -r requirements.txt
+
       - name: Run hardware boot tests
+        working-directory: hil
         run: .venv/bin/pytest -v -s --junitxml=results.xml
+    
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hil-boot-results
           path: hil/results.xml
+
+      - name: Remove secrets file
+        if: always()
+        run: rm -f firmware-src/firmware/include/AzureIoTSecrets.h.local
