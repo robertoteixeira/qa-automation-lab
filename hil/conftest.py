@@ -8,6 +8,17 @@ PORT = os.environ.get("ESP32_PORT", "/dev/esp32")
 BAUD = 115200
 BOOT_TIMEOUT_S = 15
 
+def collapse_repeats(lines):
+    """Turn runs of identical lines into one line with a count, e.g. 'try 0x400805e4  (x4186)'."""
+    collapsed = []
+    for line in lines:
+        if collapsed and collapsed[-1][0] == line:
+            collapsed[-1][1] += 1
+        else:
+            collapsed.append([line, 1])
+    return [f"{text}  (x{count})" if count > 1 else text for text, count in collapsed]
+
+
 @pytest.fixture(scope="module")
 def boot_log():
     """Reset the ESP32 over USB and return the lines it prints while booting."""
@@ -35,7 +46,7 @@ def boot_log():
             if line.startswith("Vehicle state:"):
                 break # last line of the boot sequence
 
-        print("\n--- boot log ---\n" + "\n".join(lines))
+        print("\n--- boot log ---\n" + "\n".join(collapse_repeats(lines)))
         return lines
     finally:
         ser.close()

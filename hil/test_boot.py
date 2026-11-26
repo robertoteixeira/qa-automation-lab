@@ -1,6 +1,6 @@
 def test_firmware_boots(boot_log):
     assert "Connected Vehicle Lab" in boot_log
-    assert "ESP32 booted sucessfully" in boot_log
+    assert "ESP32 booted successfully" in boot_log
 
 def test_oled_detected_on_i2c(boot_log):
     assert "I2C device found at address 0x3C" in boot_log, "OLED not found on the I2C bus"
