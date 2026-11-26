@@ -9,7 +9,7 @@ jobs:
   repo-sanity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check project structure
         run: |
           for d in web api mobile perf ai-eval hil docs; do
@@ -20,7 +20,7 @@ jobs:
     runs-on: [self-hosted, linux, hil]
     if: github.event_name == 'push'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Show lab machine info
         run: |
           echo "Running on: $(hostname)"
