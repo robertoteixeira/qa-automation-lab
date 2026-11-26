@@ -27,3 +27,23 @@ jobs:
           lscpu | grep "Model name"
           bluetoothctl show | head -1
           echo "Battery limit: $(cat /sys/class/power_supply/BAT0/charge_control_end_threshold)%"
+  hil-boot:
+    runs-on: [self-hosted, linux, hil]
+    if: github.event_name == 'push'
+    defaults:
+      run:
+        working-directory: hil
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up python environment
+        run: | 
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+      - name: Run hardware boot tests
+        run: .venv/bin/pytest/ -v -s --junitxml=results.xml
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hil-boot-results
+          path: hil/results.xml
