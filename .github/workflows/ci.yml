@@ -18,7 +18,7 @@ jobs:
           echo "All layer folders present"
   lab-check:
     runs-on: [self-hosted, linux, hil]
-    if: github.event_name.push == 'push'
+    if: github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
       - name: Show lab machine info
@@ -26,4 +26,4 @@ jobs:
           echo "Running on: $(hostname)"
           lscpu | grep "Model name"
           bluetoothctl show | head -1
-          echo "Battery limit: $(cat /sys/class/power_suply/BAT0/charge_control_end_threshold)%"
+          echo "Battery limit: $(cat /sys/class/power_supply/BAT0/charge_control_end_threshold)%"
