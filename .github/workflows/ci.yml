@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      firmware_ref:
+        description: "connected-vehicle-lab branch, tag or commit to flash"
+        default: main
 
 jobs:
   repo-sanity:
@@ -18,7 +23,7 @@ jobs:
           echo "All layer folders present"
   lab-check:
     runs-on: [self-hosted, linux, hil]
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     steps:
       - uses: actions/checkout@v5
       - name: Show lab machine info
@@ -29,7 +34,7 @@ jobs:
           echo "Battery limit: $(cat /sys/class/power_supply/BAT0/charge_control_end_threshold)%"
   hil-boot:
     runs-on: [self-hosted, linux, hil]
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     steps:
       - name: Check out test code
         uses: actions/checkout@v5
@@ -38,6 +43,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: robertoteixeira/connected-vehicle-lab
+          ref: ${{ inputs.firmware_ref || 'main' }}
           path: firmware-src
 
       - name: Write device secrets file
