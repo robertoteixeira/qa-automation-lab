@@ -8,3 +8,4 @@ playwright-report/
 allure-results/
 allure-report/
 results.xml
+AGENTS.local.md
