@@ -84,9 +84,9 @@ Plan in short (details per layer in `docs/roadmap.md`):
 | --- | --- |
 | 0 | Lab setup. Done except **Ollama** (3-4B model; GPU has 4 GB VRAM). Android emulator dropped (no Android app). |
 | 1 | `docs/test-strategy.md` for the Vehicle Lab app |
-| 2 | Extend `VehicleLab.Api` with vehicles/telemetry endpoints on the lab Postgres; Postman + Newman in CI, plus Bruno |
-| 3 | Build **Vehicle Lab Web** (React + TypeScript dashboard in connected-vehicle-lab) and a Playwright suite for it, in Gherkin with `playwright-bdd` |
-| 4 | API tests in code: Playwright API (TypeScript) and Karate |
+| 2 | Extend `VehicleLab.Api` with vehicles/telemetry endpoints on the lab Postgres; Postman + Newman in CI, plus Bruno; Faker for test data |
+| 3 | Build **Vehicle Lab Web** (React + TypeScript dashboard in connected-vehicle-lab) and a Playwright suite for it, in Gherkin with `playwright-bdd`; error states against a WireMock/Mockoon fake API |
+| 4 | API tests in code: Playwright API (TypeScript, Testcontainers Postgres) and Karate; Pact contracts later |
 | 5 | k6 load tests against the API, results to InfluxDB/Grafana, thresholds in CI; the main test also in JMeter |
 | 6 | Mobile on the iOS simulator with BLE mocked: Appium + WebdriverIO + Cucumber suite, XCUITest, Maestro |
 | 7 | Same web journeys in Cypress and in Selenium (Java + Cucumber); axe and OWASP ZAP scans |

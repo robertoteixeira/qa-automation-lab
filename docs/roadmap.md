@@ -21,6 +21,7 @@ bonus. Higher means more often asked for.
 | Mobile, native | **XCUITest** | 4 | Native iOS baseline next to the cross-platform suites |
 | Keyword-driven | **Robot Framework** | 7 | Common in enterprise and embedded QA; one tool across HIL, API and web |
 | Performance | **k6** + InfluxDB + Grafana, **JMeter** | 37 | k6 is scriptable and wired to the lab; JMeter is still named very often in job posts |
+| Mocks, data, contracts | **WireMock** or **Mockoon**, **Faker**, **Testcontainers**, later **Pact** | mocking 9 · test data 8 · Pact 10 | Control dependencies and data so tests are repeatable and can force error states |
 | Accessibility · security | **axe** · **OWASP ZAP** baseline | 8 · 17 | Quick, visible quality gates |
 | AI evaluation | **promptfoo** or **DeepEval** | 13 | |
 | Hardware | **pytest + pyserial**, later **bleak** (BLE) | HIL 10 | |
@@ -30,7 +31,8 @@ Not planned, and why:
 - **Espresso:** no Android app yet. Add if a native Android client is built.
 - **Detox:** React Native only. Add if a React Native client is built.
 - **REST Assured:** Java is covered by the Selenium suite; add REST Assured later if Java API posts keep appearing.
-- **Pact, message queues:** niche in the posts.
+- **Message queues:** niche in the posts.
+- **Gatling, Locust, TestNG, NUnit, Puppeteer and similar:** alternatives to tools already in the lab; one well-understood tool per category is the goal.
 
 ## Layers
 
@@ -50,9 +52,15 @@ Docker Compose. Built to be tested:
   `docs/api-test-cases.md` (status codes, schemas, auth, negative and boundary
   cases such as negative speed or throttle over 100), then a Postman
   collection run by Newman in CI with an HTML report, and the same
-  collection in Bruno.
+  collection in Bruno. Generate test data (VINs, vehicles, telemetry) with
+  Faker instead of hardcoding it.
 - **Week 4:** the same cases as Playwright API tests (TypeScript, JSON schema
   validation) and as a Karate suite. One report published to GitHub Pages.
+  The Playwright API tests start their own throwaway Postgres with
+  **Testcontainers**, so every run starts clean instead of sharing the lab
+  database.
+- **Later, Pact:** consumer-driven contract tests between Vehicle Lab Web
+  (consumer) and `VehicleLab.Api` (provider).
 - Never assume database IDs: Postgres sequences skip values after failed
   inserts. Read IDs from responses.
 
@@ -61,6 +69,9 @@ Docker Compose. Built to be tested:
   (happy path and validation), written as Gherkin features with
   `playwright-bdd`. Page Object Model, fixtures, 3 browsers in parallel,
   traces and screenshots on failure, CI on GitHub-hosted runners.
+  Error and edge states (500s, slow responses, bad JSON, empty fleet) are
+  tested against a **WireMock** or **Mockoon** fake of the API, so they do
+  not depend on breaking the real backend.
 - **Week 7, Cypress and Selenium:** the same journeys in both
   (`web/cypress/`, `web/selenium/`), plus a short comparison in `docs/`
   (speed, waits, debugging, flakiness). Selenium in **Java + Cucumber +
