@@ -50,7 +50,8 @@ The G14 has two copies of this repo:
 | `hil/` | Done: pytest + pyserial boot tests for the ESP32 |
 | `docker-compose.yml`, `db/init/`, `grafana/` | Done: Postgres 17 (fleet schema + seed), InfluxDB 1.8 (db `k6`), Grafana 12 (data source provisioned as code) |
 | `web/`, `api/`, `mobile/`, `perf/`, `ai-eval/` | Empty, planned (see study plan below) |
-| `docs/` | `test-lab.md`; `test-strategy.md` still to write |
+| `robot/` | Not created yet; Robot Framework suite planned for week 10 |
+| `docs/` | `test-lab.md`, `roadmap.md`; `test-strategy.md` still to write |
 
 ## Rules
 

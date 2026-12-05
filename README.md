@@ -8,11 +8,13 @@ A hands-on test automation lab covering web, API, mobile, performance, AI evalua
 | --- | --- | --- | --- |
 | Hardware-in-the-loop | `hil/` | Python, pytest, pyserial, PlatformIO | Done: boot tests on a real ESP32 in CI |
 | Test infrastructure | `docker-compose.yml` | Docker Compose, Postgres, InfluxDB, Grafana | Done |
-| API | `api/` | Postman/Newman, Playwright | Planned |
-| Web E2E | `web/` | Playwright + TypeScript | Planned |
-| Performance | `perf/` | k6, InfluxDB, Grafana | Planned |
-| Mobile | `mobile/` | XCUITest, Appium | Planned |
+| API | `api/` | Postman/Newman, Bruno, Playwright API, Karate, Faker, Testcontainers | Planned |
+| Web E2E | `web/` | Playwright + `playwright-bdd`, Cypress, Selenium (Java + Cucumber), WireMock/Mockoon | Planned |
+| Performance | `perf/` | k6, JMeter, InfluxDB, Grafana | Planned |
+| Mobile | `mobile/` | Appium + WebdriverIO + Cucumber, XCUITest, Maestro | Planned |
+| Quality gates | CI jobs | axe, OWASP ZAP | Planned |
 | AI evaluation | `ai-eval/` | Python, promptfoo / DeepEval | Planned |
+| Keyword-driven | `robot/` | Robot Framework | Planned |
 
 System under test for mobile, API and hardware: [Connected Vehicle Lab](https://github.com/robertoteixeira/connected-vehicle-lab).
 
