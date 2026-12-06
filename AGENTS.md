@@ -49,7 +49,7 @@ The G14 has two copies of this repo:
 | `.github/workflows/ci.yml` | Jobs: `repo-sanity` (GitHub-hosted), `lab-check` and `hil-boot` (self-hosted, label `hil`) |
 | `hil/` | Done: pytest + pyserial boot tests for the ESP32 |
 | `docker-compose.yml`, `db/init/`, `grafana/` | Done: Postgres 17 (fleet schema + seed), InfluxDB 1.8 (db `k6`), Grafana 12 (data source provisioned as code) |
-| `web/`, `api/`, `mobile/`, `perf/`, `ai-eval/` | Empty, planned (see study plan below) |
+| `web/`, `api/`, `mobile/`, `perf/`, `ai-eval/`, `ai-e2e/` | Empty, planned (see study plan below) |
 | `robot/` | Not created yet; Robot Framework suite planned for week 10 |
 | `docs/` | `test-lab.md`, `roadmap.md`; `test-strategy.md` still to write |
 
@@ -89,10 +89,10 @@ Plan in short (details per layer in `docs/roadmap.md`):
 | 3 | Build **Vehicle Lab Web** (React + TypeScript dashboard in connected-vehicle-lab) and a Playwright suite for it, in Gherkin with `playwright-bdd`; error states against a WireMock/Mockoon fake API |
 | 4 | API tests in code: Playwright API (TypeScript, Testcontainers Postgres) and Karate; Pact contracts later |
 | 5 | k6 load tests against the API, results to InfluxDB/Grafana, thresholds in CI; the main test also in JMeter |
-| 6 | Mobile on the iOS simulator with BLE mocked: Appium + WebdriverIO + Cucumber suite, XCUITest, Maestro |
+| 6 | Mobile on the iOS simulator with BLE mocked: Appium + WebdriverIO + Cucumber suite, XCUITest, Maestro; agent-device (Claude Code driving the app, then replay in CI, plus a real-iPhone run with the board) |
 | 7 | Same web journeys in Cypress and in Selenium (Java + Cucumber); axe and OWASP ZAP scans |
 | 8 | ISTQB Foundation study |
-| 9 | LLM evaluation (promptfoo / DeepEval) |
+| 9 | LLM evaluation (promptfoo / DeepEval); AI-native E2E with Momentic, compared against the Playwright suite |
 | 10 | More HIL (BLE with `bleak`, Wi-Fi provisioning, firmware unit tests) and a Robot Framework suite across HIL, API and web |
 
 ## Current status (2026-12-05)

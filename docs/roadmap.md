@@ -19,11 +19,13 @@ bonus. Higher means more often asked for.
 | API | **Postman/Newman** (+ a **Bruno** variant), **Playwright API**, **Karate** | REST API 58 · Postman 19 | Postman for design and CI runs, Bruno as the growing open-source client, Playwright in code, Karate as the BDD-style API tool |
 | Mobile, cross-platform | **Appium + WebdriverIO + Cucumber** (TypeScript), **Maestro** | Appium 8 · WebdriverIO 5 · BDD 20 · Maestro 0 | A widely used industry stack; Maestro is the fast-growing alternative |
 | Mobile, native | **XCUITest** | 4 | Native iOS baseline next to the cross-platform suites |
+| Agent-driven mobile | **agent-device** (Callstack, open source) | agent-device 0 · AI-assisted QA 28% of posts | CLI that lets a coding agent (Claude Code) drive iOS/Android simulators and real phones, collect evidence and record replayable steps. No AI inside |
 | Keyword-driven | **Robot Framework** | 7 | Common in enterprise and embedded QA; one tool across HIL, API and web |
 | Performance | **k6** + InfluxDB + Grafana, **JMeter** | 37 | k6 is scriptable and wired to the lab; JMeter is still named very often in job posts |
 | Mocks, data, contracts | **WireMock** or **Mockoon**, **Faker**, **Testcontainers**, later **Pact** | mocking 9 · test data 8 · Pact 10 | Control dependencies and data so tests are repeatable and can force error states |
 | Accessibility · security | **axe** · **OWASP ZAP** baseline | 8 · 17 | Quick, visible quality gates |
 | AI evaluation | **promptfoo** or **DeepEval** | 13 | |
+| AI-native E2E | **Momentic** (free tier) | Momentic 0 · AI-assisted QA 28% of posts | Tests as plain-English YAML in the repo, self-healing, CLI + MCP server for coding agents. Compared against the hand-written Playwright suite on the same journeys |
 | Hardware | **pytest + pyserial**, later **bleak** (BLE) | HIL 10 | |
 | Languages | **TypeScript** (web, API, perf), **Python** (HIL, AI, Robot), **Java** (Selenium suite), **Swift** (iOS) | TS 20 · Python 30 · Java 13 | Java + Selenium + Cucumber is common in consultancy and banking roles |
 
@@ -93,6 +95,13 @@ has no Bluetooth). Runs on a Mac or GitHub's macOS runners.
   live telemetry and Wi-Fi provisioning validation.
 - **XCUITest:** the same journeys natively, for comparison.
 - **Maestro:** the same journeys as YAML flows.
+- **agent-device:** Claude Code explores the iOS app from a short brief
+  (scan, connect, telemetry, Wi-Fi provisioning) and files what it finds
+  with screenshots and logs. Then record the useful runs as replay scripts
+  and run them in CI. Also try it on a real iPhone with the real board
+  (BLE not mocked), which the simulator suites cannot do. Compare with the
+  scripted suites: setup time, stability, what the agent finds that the
+  scripts miss, and false alarms.
 - Accessibility (VoiceOver) checks, and a Proxyman write-up on breaking API
   responses.
 - Later: real iPhone + ESP32 end-to-end.
@@ -104,6 +113,12 @@ has no Bluetooth). Runs on a Mac or GitHub's macOS runners.
 - A small LLM feature (for example vehicle-manual Q&A, possibly on a local
   Ollama model on the lab GPU), a benchmark dataset, LLM-as-a-judge metrics,
   and a CI job that fails on regressions.
+- **Momentic** (`ai-e2e/`): the week 3 web journeys (and the week 6 iOS
+  simulator flows, if the free tier allows) as Momentic YAML tests, run
+  from the CLI locally and in GitHub Actions. Compare with Playwright:
+  authoring time, flakiness, what self-healing fixes after a UI change,
+  and where it gets things wrong. Write the findings in `ai-e2e/README.md`.
+  Watch the free tier ($50 of usage a month).
 
 ### `hil/` and Robot Framework (done, more in week 10)
 - Done: boot tests (see `docs/test-lab.md`).
