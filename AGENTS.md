@@ -6,7 +6,7 @@ without the original conversation.
 ## What this repo is
 
 A public portfolio lab by Roberto Teixeira. It shows test automation across
-layers (web, API, mobile, performance, AI evaluation, hardware-in-the-loop),
+layers (web, API, mobile, performance, AI agents and evaluation, hardware-in-the-loop),
 all running in GitHub Actions. The system under test for mobile, API and
 hardware work is his other repo,
 [connected-vehicle-lab](https://github.com/robertoteixeira/connected-vehicle-lab)
@@ -92,7 +92,7 @@ Plan in short (details per layer in `docs/roadmap.md`):
 | 6 | Mobile on the iOS simulator with BLE mocked: Appium + WebdriverIO + Cucumber suite, XCUITest, Maestro; agent-device (Claude Code driving the app, then replay in CI, plus a real-iPhone run with the board) |
 | 7 | Same web journeys in Cypress and in Selenium (Java + Cucumber); axe and OWASP ZAP scans |
 | 8 | ISTQB Foundation study |
-| 9 | LLM evaluation (promptfoo / DeepEval); AI-native E2E with Momentic, compared against the Playwright suite |
+| 9 | Fleet agent in Python (Claude Agent SDK or LangGraph) with an MCP server over the fleet DB and API, OpenTelemetry traces to Grafana Tempo, promptfoo evals in CI; AI-native E2E with Momentic, compared against the Playwright suite |
 | 10 | More HIL (BLE with `bleak`, Wi-Fi provisioning, firmware unit tests) and a Robot Framework suite across HIL, API and web |
 
 ## Current status (2026-12-05)

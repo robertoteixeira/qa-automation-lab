@@ -24,7 +24,7 @@ bonus. Higher means more often asked for.
 | Performance | **k6** + InfluxDB + Grafana, **JMeter** | 37 | k6 is scriptable and wired to the lab; JMeter is still named very often in job posts |
 | Mocks, data, contracts | **WireMock** or **Mockoon**, **Faker**, **Testcontainers**, later **Pact** | mocking 9 · test data 8 · Pact 10 | Control dependencies and data so tests are repeatable and can force error states |
 | Accessibility · security | **axe** · **OWASP ZAP** baseline | 8 · 17 | Quick, visible quality gates |
-| AI evaluation | **promptfoo** or **DeepEval** | 13 | |
+| AI agents | **Claude Agent SDK** or **LangGraph** (Python), **MCP**, **OpenTelemetry** + Grafana Tempo, **promptfoo** | LLM testing 13 · AI mentioned in 34% of posts | A small agent in code, traced end to end and evaluated in CI: how to test non-deterministic, multi-step systems |
 | AI-native E2E | **Momentic** (free tier) | Momentic 0 · AI-assisted QA 28% of posts | Tests as plain-English YAML in the repo, self-healing, CLI + MCP server for coding agents. Compared against the hand-written Playwright suite on the same journeys |
 | Hardware | **pytest + pyserial**, later **bleak** (BLE) | HIL 10 | |
 | Languages | **TypeScript** (web, API, perf), **Python** (HIL, AI, Robot), **Java** (Selenium suite), **Swift** (iOS) | TS 20 · Python 30 · Java 13 | Java + Selenium + Cucumber is common in consultancy and banking roles |
@@ -109,10 +109,27 @@ has no Bluetooth). Runs on a Mac or GitHub's macOS runners.
 ### Quality gates (week 7)
 - axe accessibility scan and OWASP ZAP baseline scan of Vehicle Lab Web in CI.
 
-### `ai-eval/` (week 9)
-- A small LLM feature (for example vehicle-manual Q&A, possibly on a local
-  Ollama model on the lab GPU), a benchmark dataset, LLM-as-a-judge metrics,
-  and a CI job that fails on regressions.
+### `ai-eval/` (week 9): a fleet agent, traced and evaluated
+Goal: test an agent, not just a single LLM answer. An agent picks tools,
+calls APIs and takes several steps, so it can fail in more ways.
+- **Agent:** a small Python agent (Claude Agent SDK or LangGraph) that
+  answers fleet questions such as "which vehicles reported low battery
+  today?". Model: Claude Haiku through the API, or a local Ollama model if
+  it handles tool calls well enough (the G14 GPU has 4 GB VRAM).
+- **MCP server:** exposes the fleet Postgres database (read-only) and the
+  VehicleLab API as tools. Only the tools the agent needs, nothing that
+  writes data.
+- **Tracing:** OpenTelemetry spans for every step (agent run, model call,
+  tool call) sent to Grafana Tempo, added to the Docker Compose stack next
+  to Grafana. A wrong answer must be traceable to the prompt, model call
+  or tool result that caused it.
+- **Evals in CI:** a benchmark of questions with known answers from the
+  seed data. promptfoo checks the final answer (exact facts plus
+  LLM-as-a-judge) and the tool calls (right tools, no unneeded ones). The
+  job fails when a prompt or model change breaks behaviour.
+- **`ai-eval/README.md`:** answers four questions for this agent: which
+  tools and data can it reach, how do you trace a wrong answer, how do you
+  know it still works after a change, and what is logged for accountability.
 - **Momentic** (`ai-e2e/`): the week 3 web journeys (and the week 6 iOS
   simulator flows, if the free tier allows) as Momentic YAML tests, run
   from the CLI locally and in GitHub Actions. Compare with Playwright:
